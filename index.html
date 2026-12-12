@@ -3,42 +3,298 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My SCST1133 E-Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="SCST1133 Data Engineering Ecosystem e-portfolio">
+  <title>SCST1133 | My Learning Portfolio</title>
+  <style>
+    :root {
+      --paper: #f4f0e8;
+      --card: #fffdf8;
+      --ink: #292720;
+      --muted: #777267;
+      --accent: #8b6f52;
+      --line: #ded7ca;
+      --soft: #e9e1d5;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--sans); line-height: 1.7;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; background: rgba(244,240,232,.94);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1120px; margin: auto; padding: 14px 5%;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .brand { font-family: var(--serif); font-size: 1.1rem; font-weight: bold; letter-spacing: .02em; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: .78rem;
+      text-transform: uppercase; letter-spacing: .09em;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .wrap { width: min(1060px, 90%); margin: auto; }
+    .hero { padding: 86px 0 70px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      color: var(--accent); text-transform: uppercase; letter-spacing: .18em;
+      font-size: .72rem; font-weight: bold;
+    }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; }
+    h1 { font-size: clamp(3rem, 8vw, 6.4rem); max-width: 800px; margin: 18px 0; letter-spacing: -.045em; }
+    .hero p { color: var(--muted); max-width: 620px; font-size: 1.05rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; color: var(--muted); font-size: .82rem; }
+    .hero-meta span::before { content: "— "; color: var(--accent); }
+    section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 90px 1fr; gap: 20px; margin-bottom: 32px; }
+    .number { color: var(--accent); font-family: var(--serif); font-size: 1.5rem; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0 0 12px; }
+    .section-intro { color: var(--muted); max-width: 650px; margin: 0; }
+    .profile-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 28px; }
+    .panel, .artifact, .skill { background: var(--card); border: 1px solid var(--line); padding: 26px; }
+    .profile-placeholder {
+      min-height: 260px; display: grid; place-items: center; text-align: center;
+      background: var(--soft); color: var(--muted); border: 1px dashed #b8ad9d;
+      padding: 20px;
+    }
+    .profile-placeholder strong { display: block; font-family: var(--serif); font-size: 1.4rem; color: var(--ink); }
+    .tag {
+      display: inline-block; border: 1px solid var(--line); border-radius: 30px;
+      padding: 5px 11px; margin: 4px 4px 0 0; color: var(--muted); font-size: .75rem;
+    }
+    .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .artifact { display: flex; flex-direction: column; min-height: 260px; }
+    .artifact-top { display: flex; justify-content: space-between; gap: 12px; color: var(--accent); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+    .artifact h3 { font-size: 1.65rem; margin: 20px 0 10px; }
+    .artifact p { color: var(--muted); margin: 0 0 18px; }
+    .artifact a, .text-link { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .reflection {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
+      color: var(--ink); font-size: .9rem;
+    }
+    .reflection strong { color: var(--accent); }
+    .journey { border-left: 1px solid #b9a58d; margin-left: 8px; padding-left: 28px; }
+    .journey-item { position: relative; padding: 0 0 28px; }
+    .journey-item::before {
+      content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); left: -33px; top: 8px;
+    }
+    .journey-item h3 { margin: 0 0 6px; font-size: 1.35rem; }
+    .journey-item p { margin: 0; color: var(--muted); }
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .skill h3 { font-size: 1.25rem; margin: 0 0 8px; }
+    .skill p { color: var(--muted); margin: 0; font-size: .9rem; }
+    .callout { background: var(--soft); padding: 28px; border-left: 3px solid var(--accent); }
+    .sources li { margin: 8px 0; color: var(--muted); }
+    footer { padding: 30px 0 50px; color: var(--muted); font-size: .8rem; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .small-note { font-size: .82rem; color: var(--muted); }
+    @media (max-width: 720px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 10px 14px; }
+      .hero { padding: 58px 0 48px; }
+      .section-head { grid-template-columns: 1fr; gap: 6px; }
+      .profile-grid, .two-col, .skills { grid-template-columns: 1fr; }
+      section { padding: 52px 0; }
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>Your Name</h1>
-    <p>SCST1133 Data Engineering Ecosystem</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#work">Selected Work</a>
-      <a href="#reflection">Reflection</a>
+  <div class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#home" style="text-decoration:none;">MY / E-PORTFOLIO</a>
+      <div class="nav-links">
+        <a href="#profile">Profile</a>
+        <a href="#journey">Journey</a>
+        <a href="#work">Selected work</a>
+        <a href="#summary">Summary</a>
+        <a href="#sources">Sources</a>
+      </div>
     </nav>
+  </div>
+
+  <header class="hero wrap" id="home">
+    <div class="eyebrow">SCST1133 · Data Engineering Ecosystem · 2026/2027</div>
+    <h1>Learning to think in data.</h1>
+    <p>
+      A record of my learning journey through computing foundations, the data
+      engineering ecosystem, lifecycle practices and responsible innovation.
+    </p>
+    <div class="hero-meta">
+      <span>[Your name]</span>
+      <span>[Your programme]</span>
+      <span>Universiti Teknologi Malaysia</span>
+    </div>
   </header>
 
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-      <p>Write a short professional introduction here.</p>
+  <main class="wrap">
+    <section id="profile">
+      <div class="section-head">
+        <div class="number">01 /</div>
+        <div>
+          <h2>Professional profile</h2>
+          <p class="section-intro">An introduction to who I am, what I am learning and the direction I hope to develop in.</p>
+        </div>
+      </div>
+      <div class="profile-grid">
+        <div class="panel">
+          <div class="eyebrow">A little about me</div>
+          <h3 style="font-size:2rem; margin:12px 0;">Hello, I'm [Your Name].</h3>
+          <p>
+            I am a [year] student pursuing [programme] at Universiti Teknologi Malaysia.
+            I am currently building my foundations in programming, data systems and
+            the technologies that support data-driven decision-making.
+          </p>
+          <p>
+            Through SCST1133, I am exploring how data moves from its original source
+            into useful, reliable information—and why quality, governance and ethics
+            matter throughout that process.
+          </p>
+          <div>
+            <span class="tag">Data Engineering</span><span class="tag">Programming</span>
+            <span class="tag">Problem-solving</span><span class="tag">Data-driven systems</span>
+          </div>
+          <p style="margin-top:24px;">
+            <a class="text-link" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub profile ↗</a>
+            &nbsp; · &nbsp;
+            <a class="text-link" href="https://www.linkedin.com/in/YOUR-LINKEDIN/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </p>
+        </div>
+        <div>
+          <div class="profile-placeholder">
+            <div><strong>Profile photo</strong>Replace this box with your own image.<br><span class="small-note">Example: images/profile.jpg</span></div>
+          </div>
+          <p class="small-note">Add the official UTM Faculty of Computing logo here. Keep its original proportions and colours.</p>
+          <!-- Add the official logo file in your project, then insert:
+          <img src="images/faculty-of-computing-logo.png" alt="UTM Faculty of Computing logo" style="max-width:180px;">
+          -->
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="section-head">
+        <div class="number">02 /</div>
+        <div>
+          <h2>My learning journey</h2>
+          <p class="section-intro">The topics in this course connect to form a bigger picture of how data systems are designed, built and maintained.</p>
+        </div>
+      </div>
+      <div class="journey">
+        <div class="journey-item"><h3>Computing foundations</h3><p>Understanding the basic computing concepts, hardware, software and digital tools that support information systems.</p></div>
+        <div class="journey-item"><h3>Data landscape and ecosystem</h3><p>Exploring data sources, platforms, infrastructure, industry roles and how different components work together.</p></div>
+        <div class="journey-item"><h3>Data engineering lifecycle</h3><p>Connecting data acquisition, storage, transformation, serving and the decisions involved at each stage.</p></div>
+        <div class="journey-item"><h3>Governance, ethics and responsibility</h3><p>Considering data quality, privacy, security, responsible use and the impact of data-driven systems.</p></div>
+        <div class="journey-item"><h3>Emerging areas and innovation</h3><p>Applying design thinking and exploring how data engineering can support new ideas and solve practical problems.</p></div>
+      </div>
     </section>
 
     <section id="work">
-      <h2>Selected Work</h2>
-      <article>
-        <h3>Design Thinking and Figma</h3>
-        <img src="images/project-screenshot.png"
-             alt="Screenshot of my Figma prototype">
-        <p>Explain the artifact and your contribution.</p>
-      </article>
+      <div class="section-head">
+        <div class="number">03 /</div>
+        <div>
+          <h2>Selected work & evidence</h2>
+          <p class="section-intro">A selection of coursework artifacts. Add your actual files, screenshots, links and individual contributions to each entry.</p>
+        </div>
+      </div>
+      <div class="two-col">
+        <article class="artifact">
+          <div class="artifact-top"><span>Artifact 01</span><span>[CLO]</span></div>
+          <h3>Industry Talk</h3>
+          <p>Evidence from the industry talk, including notes, key ideas and my reflection on how industry perspectives connect to data engineering.</p>
+          <a href="#" aria-label="Add industry talk evidence link">Add report / poster / notes ↗</a>
+          <div class="reflection"><strong>Reflection prompt</strong><br>What was one idea from the speaker that changed or expanded my understanding? How does it relate to a real data engineering role?</div>
+        </article>
+
+        <article class="artifact">
+          <div class="artifact-top"><span>Artifact 02</span><span>[CLO]</span></div>
+          <h3>Uber & KKM COVID-19 Data</h3>
+          <p>Evidence from the data activity involving Uber and KKM COVID-19 open data. Explain the dataset, its source and how it was used.</p>
+          <a href="#" aria-label="Add data acquisition evidence link">Add dataset / output ↗</a>
+          <div class="reflection"><strong>Reflection prompt</strong><br>What did I learn about finding, interpreting and assessing data from different sources? What data-quality limitations did I notice?</div>
+        </article>
+
+        <article class="artifact">
+          <div class="artifact-top"><span>Artifact 03</span><span>[CLO]</span></div>
+          <h3>Google Flu Trends Presentation</h3>
+          <p>Presentation exploring Google Flu Trends, its data-driven approach and the issues surrounding model reliability and reproducibility.</p>
+          <a href="#" aria-label="Add Google Flu Trends slides link">Add presentation slides ↗</a>
+          <div class="reflection"><strong>Reflection prompt</strong><br>What did this case teach me about data quality, model limitations and the importance of reproducibility?</div>
+        </article>
+
+        <article class="artifact">
+          <div class="artifact-top"><span>Artifact 04</span><span>[CLO]</span></div>
+          <h3>Data Engineering Lifecycle Video</h3>
+          <p>Group video explaining the stages of the data engineering lifecycle and how they connect in a practical workflow.</p>
+          <a href="#" aria-label="Add lifecycle video link">Add video / storyboard / slides ↗</a>
+          <div class="reflection"><strong>My contribution</strong><br>Describe your assigned section, the decisions you made and how your part connected to the other lifecycle stages.</div>
+        </article>
+
+        <article class="artifact">
+          <div class="artifact-top"><span>Artifact 05</span><span>[CLO]</span></div>
+          <h3>Design Thinking & Figma Prototype</h3>
+          <p>Document the problem, target users, ideation process and prototype developed with the group.</p>
+          <a href="#" aria-label="Add Figma prototype link">Add Figma prototype ↗</a>
+          <div class="reflection"><strong>Reflection prompt</strong><br>Which user need influenced the design? What changed after feedback, and what would I improve?</div>
+        </article>
+
+        <article class="artifact">
+          <div class="artifact-top"><span>Artifact 06</span><span>[CLO]</span></div>
+          <h3>Other selected activities</h3>
+          <p>Add relevant work such as an industry visit, practical activities, computing foundations or other course evidence.</p>
+          <a href="#" aria-label="Add additional evidence link">Add evidence ↗</a>
+          <div class="reflection"><strong>Reflection prompt</strong><br>What skill or concept did this activity help me understand, and where could I apply it?</div>
+        </article>
+      </div>
     </section>
 
-    <section id="reflection">
-      <h2>Course Reflection</h2>
-      <p>Explain what you learned and what you would improve.</p>
+    <section id="summary">
+      <div class="section-head">
+        <div class="number">04 /</div>
+        <div>
+          <h2>Course learning summary</h2>
+          <p class="section-intro">A synthesis of the knowledge, skills and perspectives developed throughout SCST1133.</p>
+        </div>
+      </div>
+      <div class="skills">
+        <div class="skill"><h3>Technical understanding</h3><p>[Explain the computing, data and lifecycle concepts you can now understand or apply.]</p></div>
+        <div class="skill"><h3>Tools and practice</h3><p>[List the tools, platforms or methods you used, and what you learned from using them.]</p></div>
+        <div class="skill"><h3>Professional responsibility</h3><p>[Explain what you learned about data quality, privacy, governance, ethics and teamwork.]</p></div>
+      </div>
+      <div class="callout" style="margin-top:22px;">
+        <div class="eyebrow">Looking ahead</div>
+        <h3 style="font-size:1.7rem; margin:10px 0;">What I want to develop next</h3>
+        <p style="margin:0;">[Write about the areas you want to explore further, such as SQL, Python, databases, cloud platforms, data pipelines or responsible AI. Be specific about your next learning step.]</p>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="section-head">
+        <div class="number">05 /</div>
+        <div>
+          <h2>Sources & acknowledgements</h2>
+          <p class="section-intro">A transparent record of the materials and tools used to prepare this portfolio.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <ul class="sources">
+          <li>[Author / organisation]. ([Year]). <em>[Title of source]</em>. [URL].</li>
+          <li>[Dataset owner]. ([Year]). <em>[Dataset title]</em>. [URL].</li>
+          <li>[Image / icon / template credits, where applicable].</li>
+        </ul>
+        <p><strong>Use of digital and AI tools:</strong> [State which tools supported coding, proofreading, research or design, and explain how you checked and adapted their outputs. Only include tools you actually used.]</p>
+      </div>
     </section>
   </main>
 
-  <footer><p>© 2026 Your Name</p></footer>
+  <footer class="wrap">
+    <span>SCST1133 · Data Engineering Ecosystem</span>
+    <span>Universiti Teknologi Malaysia · 2026/2027</span>
+    <span>© [Your Name]</span>
+  </footer>
 </body>
 </html>
