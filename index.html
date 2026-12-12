@@ -6,7 +6,7 @@
   <!-- =====================================================================
        CUSTOMIZE: Replace [Your Name] with your full name
        ===================================================================== -->
-  <title>[Your Name] — SCST1133 Data Engineering E-Portfolio</title>
+  <title>Xin Jie — SCST1133 Data Engineering E-Portfolio</title>
   <meta name="description" content="SCST1133 Data Engineering Ecosystem E-Portfolio — Faculty of Computing, Universiti Teknologi Malaysia (2026/2027)." />
 
   <!-- Tailwind CSS CDN -->
@@ -157,6 +157,44 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* Smooth Collapsible Accordion Transitions (Apple Settings Style) */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-content.open {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .chevron-icon {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chevron-icon.rotated {
+      transform: rotate(180deg);
+    }
+
+    /* Clean native details/summary styling for main & nested log accordions */
+    details#activityLogsAccordion > summary,
+    details.log-item > summary {
+      list-style: none;
+    }
+    details#activityLogsAccordion > summary::-webkit-details-marker,
+    details.log-item > summary::-webkit-details-marker {
+      display: none;
+    }
+    details#activityLogsAccordion[open] #activityLogsChevron,
+    details.log-item[open] .log-chevron {
+      transform: rotate(180deg);
+    }
   </style>
 </head>
 
@@ -172,7 +210,7 @@
         <a href="#profile" class="flex items-center gap-2.5 font-semibold text-sm tracking-tight hover:opacity-80 transition-opacity">
           <span class="w-7 h-7 rounded-full bg-apple-text dark:bg-apple-darkText text-white dark:text-black flex items-center justify-center text-xs font-bold">
             <!-- CUSTOMIZE: Your Initials -->
-            YN
+            XJ
           </span>
           <span class="hidden sm:inline">SCST1133 Portfolio</span>
         </a>
@@ -239,89 +277,73 @@
          SECTION A — HOME & PROFESSIONAL PROFILE (#profile)
          ===================================================================== -->
     <section id="profile" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      <!-- Hero Banner -->
-      <div class="text-center max-w-3xl mx-auto reveal">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-apple-surface dark:bg-apple-darkSurface border border-black/5 dark:border-white/10 text-xs font-medium text-apple-muted dark:text-apple-darkMuted mb-6">
-          <span class="w-2 h-2 rounded-full bg-apple-blue"></span>
-          SCST1133 · Data Engineering Ecosystem · 2026/2027
-        </div>
-
-        <!-- CUSTOMIZE: Replace [Your Name] with your full name -->
-        <h1 class="display-title text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-apple-text dark:text-white mb-5">
-          [Your Name]
-        </h1>
-
-        <p class="text-lg sm:text-2xl font-medium text-apple-muted dark:text-apple-darkMuted mb-6">
-          Data Engineering Student · Faculty of Computing, UTM
-        </p>
-
-        <!-- CUSTOMIZE: Replace with your concise personal introduction (2-3 sentences) -->
-        <p class="text-base sm:text-lg leading-relaxed text-apple-muted dark:text-apple-darkMuted max-w-2xl mx-auto mb-9">
-          Passionate about designing reliable data pipelines, understanding modern data ecosystems, and building ethical, human-centered analytical solutions. This e-portfolio documents my learning journey, selected artifacts, and reflections throughout SCST1133.
-        </p>
-
-        <!-- CTA Buttons -->
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-10">
-          <a href="#work" class="px-6 py-3 rounded-full bg-apple-blue hover:bg-apple-blueHover text-white text-sm font-medium transition-all shadow-sm hover:shadow">
-            Explore Selected Work
-          </a>
-          <!-- CUSTOMIZE: Replace href with your real GitHub URL -->
-          <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full bg-apple-surface dark:bg-apple-darkSurface hover:bg-black/5 dark:hover:bg-white/10 text-apple-text dark:text-white text-sm font-medium border border-black/5 dark:border-white/10 transition-all">
-            GitHub Profile
-          </a>
-          <!-- CUSTOMIZE: Replace href with your real LinkedIn URL -->
-          <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full bg-apple-surface dark:bg-apple-darkSurface hover:bg-black/5 dark:hover:bg-white/10 text-apple-text dark:text-white text-sm font-medium border border-black/5 dark:border-white/10 transition-all">
-            LinkedIn
-          </a>
-        </div>
-
-        <!-- =================================================================
-             OFFICIAL UTM FACULTY OF COMPUTING LOGO CONTAINER
-             IMPORTANT: Replace the placeholder SVG below with the official
-             UTM Faculty of Computing logo file (e.g., <img src="assets/utm-fc-logo.png" ...>)
-             Do NOT alter its official proportions, colours, or orientation.
-             ================================================================= -->
-        <div class="inline-flex flex-col sm:flex-row items-center gap-3 px-5 py-3 rounded-2xl bg-apple-surface dark:bg-apple-darkSurface border border-black/5 dark:border-white/10">
-          <div class="flex items-center justify-center w-36 h-10 rounded-lg bg-white dark:bg-black/40 border border-dashed border-black/20 dark:border-white/20 px-2">
-            <!-- Placeholder SVG: Replace with official UTM FC logo -->
-            <svg class="w-5 h-5 text-apple-muted mr-1.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21a12.083 12.083 0 01-6.16-10.422L12 14z"></path>
-            </svg>
-            <span class="text-[11px] font-semibold tracking-tight text-apple-muted dark:text-apple-darkMuted">UTM FC LOGO</span>
+      <!-- Hero Banner: Side-by-Side Two-Column Layout (Left-Aligned Text + Right Profile Photo) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-center reveal">
+        <!-- Left Column: Strictly Left-Aligned Hero Content -->
+        <div class="md:col-span-7 lg:col-span-8 flex flex-col items-start text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-apple-surface dark:bg-apple-darkSurface border border-black/5 dark:border-white/10 text-xs font-medium text-apple-muted dark:text-apple-darkMuted mb-6">
+            <span class="w-2 h-2 rounded-full bg-apple-blue"></span>
+            SCST1133 · Data Engineering Ecosystem · 2026/2027
           </div>
-          <span class="text-xs text-apple-muted dark:text-apple-darkMuted text-center sm:text-left">
-            Replace with official <strong>UTM Faculty of Computing</strong> logo (preserve original proportions &amp; colours).
-          </span>
+
+          <!-- CUSTOMIZE: Replace [Your Name] with your full name -->
+          <h1 class="display-title text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-apple-text dark:text-white mb-5 text-left">
+            Hi! I'm Xin Jie.
+          </h1>
+
+          <p class="text-lg sm:text-2xl font-medium text-apple-muted dark:text-apple-darkMuted mb-5 text-left">
+            Data Engineering Student · Faculty of Computing, UTM
+          </p>
+
+          <!-- CUSTOMIZE: Replace with your concise personal introduction (2-3 sentences) -->
+          <p class="text-base sm:text-lg leading-relaxed text-apple-muted dark:text-apple-darkMuted max-w-2xl mb-8 text-left">
+            Passionate about building strong foundations in software engineering, data systems, and problem-solving. This e-portfolio documents my learning journey, selected artifacts, and reflections throughout SCST1133.
+          </p>
+
+          <!-- CTA Buttons (Left-Aligned) -->
+          <div class="flex flex-wrap items-center justify-start gap-3 sm:gap-4 mb-9">
+            <a href="#work" class="px-6 py-3 rounded-full bg-apple-blue hover:bg-apple-blueHover text-white text-sm font-medium transition-all shadow-sm hover:shadow">
+              Explore Selected Work
+            </a>
+            <!-- CUSTOMIZE: Replace href with your real GitHub URL -->
+            <a href="https://github.com/ngxinjie" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full bg-apple-surface dark:bg-apple-darkSurface hover:bg-black/5 dark:hover:bg-white/10 text-apple-text dark:text-white text-sm font-medium border border-black/5 dark:border-white/10 transition-all">
+              GitHub Profile
+            </a>
+            <!-- CUSTOMIZE: Replace href with your real LinkedIn URL -->
+            <a href="https://linkedin.com/in/xin-jie-ng22" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full bg-apple-surface dark:bg-apple-darkSurface hover:bg-black/5 dark:hover:bg-white/10 text-apple-text dark:text-white text-sm font-medium border border-black/5 dark:border-white/10 transition-all">
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Apple-Style Squircle Profile Photo Card -->
+        <div class="md:col-span-5 lg:col-span-4 w-full">
+          <div class="rounded-3xl p-4 sm:p-5 bg-apple-surface/90 dark:bg-apple-darkCard/90 border border-black/10 dark:border-white/10 shadow-xl backdrop-blur-md">
+            <!-- CUSTOMIZE: Replace the placeholder src below with your own professional photo (e.g., images/profile-photo.jpg) -->
+            <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-white dark:bg-black/40 border border-black/5 dark:border-white/10 flex items-center justify-center">
+              <img
+                src="image/pic.jpg"
+                alt="Student Profile Portrait Placeholder"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="mt-4 px-1 text-left">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-apple-blue">Student Profile</p>
+              <p class="text-sm font-semibold text-apple-text dark:text-white mt-0.5">NG XIN JIE</p>
+              <p class="text-xs text-apple-muted dark:text-apple-darkMuted mt-0.5">
+                Semester 1 · Session 2026/2027 · Johor Bahru, MY
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- Apple Bento Grid: Profile Details -->
-      <div class="mt-16 grid grid-cols-1 md:grid-cols-12 gap-5 reveal">
-        <!-- Card 1: Profile Photo Placeholder (4 cols) -->
-        <div class="md:col-span-4 apple-card bg-apple-surface dark:bg-apple-darkCard p-6 flex flex-col justify-between">
-          <!-- CUSTOMIZE: Replace the placeholder image URL with your own professional photo (e.g., assets/profile.jpg) -->
-          <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-white dark:bg-black/40 border border-black/5 dark:border-white/10 mb-5 flex items-center justify-center">
-            <img
-              src="https://placehold.co/600x600/f5f5f7/6e6e73?text=Your+Photo"
-              alt="Student Profile Portrait Placeholder"
-              class="w-full h-full object-cover"
-              onerror="this.style.display='none'"
-            />
-          </div>
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-12 gap-5 reveal">
+        <!-- Programme & Education (6 cols) -->
+        <div class="md:col-span-6 apple-card bg-apple-surface dark:bg-apple-darkCard p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-1">Student Profile</p>
-            <h2 class="text-lg font-semibold">[Your Name]</h2>
-            <p class="text-sm text-apple-muted dark:text-apple-darkMuted mt-1">
-              Semester 1 · Session 2026/2027 · Johor Bahru, Malaysia
-            </p>
-          </div>
-        </div>
-
-        <!-- Card 2: Programme & Education + Technical Skills (8 cols) -->
-        <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <!-- Programme & Education -->
-          <div class="sm:col-span-2 apple-card bg-apple-surface dark:bg-apple-darkCard p-6 sm:p-7">
             <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-2">Programme &amp; Education</p>
             <h3 class="text-xl font-semibold mb-1.5">Bachelor of Computer Science (Data Engineering)</h3>
             <p class="text-sm font-medium text-apple-muted dark:text-apple-darkMuted mb-3">
@@ -331,50 +353,32 @@
               Building strong foundations in systems thinking, data lifecycles, database design, cloud ecosystems, and responsible data engineering practices.
             </p>
           </div>
+        </div>
 
-          <!-- Technical Skills & Interests -->
-          <div class="apple-card bg-apple-surface dark:bg-apple-darkCard p-6">
-            <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-3">Technical Skills &amp; Interests</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">Python</span>
-              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">SQL</span>
-              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">Data Pipelines</span>
-              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">Figma</span>
-              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">GitHub</span>
-              <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">Systems Thinking</span>
-            </div>
-          </div>
-
-          <!-- Certificates, Workshops & Leadership -->
-          <div class="apple-card bg-apple-surface dark:bg-apple-darkCard p-6 space-y-4">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-1.5">Certificates &amp; Workshops</p>
-              <!-- CUSTOMIZE: Add your real certificates or workshops -->
-              <ul class="text-sm text-apple-muted dark:text-apple-darkMuted space-y-1">
-                <li>• [Sample] Intro to Git &amp; GitHub Workshop</li>
-                <li>• [Sample] Design Thinking Bootcamp (UTM)</li>
-              </ul>
-            </div>
-            <div class="pt-3 border-t border-black/5 dark:border-white/10">
-              <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-1.5">Honours &amp; Leadership</p>
-              <!-- CUSTOMIZE: Add your real honours or leadership roles -->
-              <ul class="text-sm text-apple-muted dark:text-apple-darkMuted space-y-1">
-                <li>• [Sample] Committee Member, PERSAKA UTM</li>
-                <li>• [Sample] Dean's List Aspirant (2026/2027)</li>
-              </ul>
-            </div>
+        <!-- Technical Skills & Interests (3 cols) -->
+        <div class="md:col-span-3 apple-card bg-apple-surface dark:bg-apple-darkCard p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-3">Technical Skills &amp; Interests</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">Python</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">SQL</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">Data Pipelines</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">Figma</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">GitHub</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">Systems Thinking</span>
           </div>
         </div>
-      </div>
 
-      <!-- Privacy Notice -->
-      <div class="mt-6 flex items-start sm:items-center gap-3 px-5 py-3.5 rounded-2xl bg-apple-surface/70 dark:bg-apple-darkCard border border-black/5 dark:border-white/10 text-xs text-apple-muted dark:text-apple-darkMuted reveal">
-        <svg class="w-4 h-4 text-apple-blue shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-        </svg>
-        <p>
-          <strong>Privacy Reminder:</strong> For your safety on public GitHub Pages, never publish personal phone numbers, home addresses, IC/passport numbers, or private API tokens in this portfolio.
-        </p>
+        <!-- Certificates, Workshops & Leadership (3 cols) -->
+        <div class="md:col-span-3 apple-card bg-apple-surface dark:bg-apple-darkCard p-6 space-y-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-1.5">Certificates &amp; Workshops</p>
+            <!-- CUSTOMIZE: Add your real certificates or workshops -->
+            <ul class="text-sm text-apple-muted dark:text-apple-darkMuted space-y-1">
+              <li>• AWS Certified Cloud Practitioner (In Progress)</li>
+              <li>• CS50 Certificate (In Progress)</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -386,147 +390,372 @@
         <!-- Section Header -->
         <div class="max-w-2xl mb-14 reveal">
           <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-2">Section B · Learning Journey</p>
-          <h2 class="section-title text-3xl sm:text-5xl font-semibold mb-4">Six interconnected themes of data engineering.</h2>
+          <h2 class="section-title text-3xl sm:text-5xl font-semibold mb-4">Six pillars of the data ecosystem.</h2>
           <p class="text-base sm:text-lg text-apple-muted dark:text-apple-darkMuted leading-relaxed">
-            SCST1133 bridges foundational IT concepts with real-world data ecosystems—moving from systems thinking to ethical prototype development.
+            How my understanding evolved across SCST1133—connecting foundational computing concepts to real-world engineering workflows, governance, and innovation.
           </p>
         </div>
 
-        <!-- 3x2 Bento Grid: 6 Course Themes -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-16 reveal">
-          <!-- Theme 1 -->
-          <div class="apple-card apple-card-hover bg-white dark:bg-apple-darkCard p-7">
-            <div class="w-10 h-10 rounded-2xl bg-apple-blue/10 text-apple-blue flex items-center justify-center font-semibold text-sm mb-5">01</div>
+        <!-- 6 SCST1133 Course Themes Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14 reveal">
+          <!-- 01 Foundations -->
+          <div class="apple-card apple-card-hover bg-white dark:bg-apple-darkCard p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-10 h-10 rounded-2xl bg-blue-500/10 text-apple-blue flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+              </span>
+              <span class="text-xs font-semibold text-apple-muted dark:text-apple-darkMuted">01</span>
+            </div>
             <h3 class="text-lg font-semibold mb-2">Foundations</h3>
             <p class="text-sm leading-relaxed text-apple-muted dark:text-apple-darkMuted">
-              Core computing architecture, networks, databases, and systems thinking—establishing how hardware and software collaborate in data-driven systems.
+              Core computing concepts, hardware-software synergy, and essential digital tools like Git, GitHub, and collaborative documentation.
             </p>
           </div>
 
-          <!-- Theme 2 -->
-          <div class="apple-card apple-card-hover bg-white dark:bg-apple-darkCard p-7">
-            <div class="w-10 h-10 rounded-2xl bg-apple-blue/10 text-apple-blue flex items-center justify-center font-semibold text-sm mb-5">02</div>
+          <!-- 02 Landscape -->
+          <div class="apple-card apple-card-hover bg-white dark:bg-apple-darkCard p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"></path>
+                </svg>
+              </span>
+              <span class="text-xs font-semibold text-apple-muted dark:text-apple-darkMuted">02</span>
+            </div>
             <h3 class="text-lg font-semibold mb-2">Landscape</h3>
             <p class="text-sm leading-relaxed text-apple-muted dark:text-apple-darkMuted">
-              Understanding the modern data industry, career pathways, organizational roles, and how data engineers partner with analysts and scientists.
+              Mapping the modern data landscape—understanding databases, data warehouses, data lakes, and how raw data becomes actionable insight.
             </p>
           </div>
 
-          <!-- Theme 3 -->
-          <div class="apple-card apple-card-hover bg-white dark:bg-apple-darkCard p-7">
-            <div class="w-10 h-10 rounded-2xl bg-apple-blue/10 text-apple-blue flex items-center justify-center font-semibold text-sm mb-5">03</div>
+          <!-- 03 Ecosystem -->
+          <div class="apple-card apple-card-hover bg-white dark:bg-apple-darkCard p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </span>
+              <span class="text-xs font-semibold text-apple-muted dark:text-apple-darkMuted">03</span>
+            </div>
             <h3 class="text-lg font-semibold mb-2">Ecosystem</h3>
             <p class="text-sm leading-relaxed text-apple-muted dark:text-apple-darkMuted">
-              Mapping tools, cloud platforms, storage layers, and integration technologies that form a cohesive, scalable data engineering stack.
+              Industry roles, architectural components, and cross-functional collaboration between data engineers, analysts, and scientists.
             </p>
           </div>
 
-          <!-- Theme 4 -->
-          <div class="apple-card apple-card-hover bg-white dark:bg-apple-darkCard p-7">
-            <div class="w-10 h-10 rounded-2xl bg-apple-blue/10 text-apple-blue flex items-center justify-center font-semibold text-sm mb-5">04</div>
+          <!-- 04 Lifecycle -->
+          <div class="apple-card apple-card-hover bg-white dark:bg-apple-darkCard p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+              </span>
+              <span class="text-xs font-semibold text-apple-muted dark:text-apple-darkMuted">04</span>
+            </div>
             <h3 class="text-lg font-semibold mb-2">Lifecycle</h3>
             <p class="text-sm leading-relaxed text-apple-muted dark:text-apple-darkMuted">
-              End-to-end data flow: generation, ingestion, storage, transformation, and serving—guided by reliability, observability, and industry standards.
+              End-to-end data acquisition, ingestion, storage, transformation, and serving—supported by quality checks and reliability practices.
             </p>
           </div>
 
-          <!-- Theme 5 -->
-          <div class="apple-card apple-card-hover bg-white dark:bg-apple-darkCard p-7">
-            <div class="w-10 h-10 rounded-2xl bg-apple-blue/10 text-apple-blue flex items-center justify-center font-semibold text-sm mb-5">05</div>
+          <!-- 05 Responsibility -->
+          <div class="apple-card apple-card-hover bg-white dark:bg-apple-darkCard p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-10 h-10 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+              </span>
+              <span class="text-xs font-semibold text-apple-muted dark:text-apple-darkMuted">05</span>
+            </div>
             <h3 class="text-lg font-semibold mb-2">Responsibility</h3>
             <p class="text-sm leading-relaxed text-apple-muted dark:text-apple-darkMuted">
-              Data governance, privacy, security, bias mitigation, and professional ethics—ensuring every pipeline respects users and legal standards.
+              Data management, governance, security, privacy compliance, and ethical accountability throughout every stage of engineering.
             </p>
           </div>
 
-          <!-- Theme 6 -->
-          <div class="apple-card apple-card-hover bg-white dark:bg-apple-darkCard p-7">
-            <div class="w-10 h-10 rounded-2xl bg-apple-blue/10 text-apple-blue flex items-center justify-center font-semibold text-sm mb-5">06</div>
+          <!-- 06 Innovation -->
+          <div class="apple-card apple-card-hover bg-white dark:bg-apple-darkCard p-6">
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-10 h-10 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+              </span>
+              <span class="text-xs font-semibold text-apple-muted dark:text-apple-darkMuted">06</span>
+            </div>
             <h3 class="text-lg font-semibold mb-2">Innovation</h3>
             <p class="text-sm leading-relaxed text-apple-muted dark:text-apple-darkMuted">
-              Applying design thinking and rapid prototyping to translate real-world problems into practical, user-validated data engineering solutions.
+              Exploring emerging data technologies and applying human-centered Design Thinking to prototype purposeful digital solutions.
             </p>
           </div>
         </div>
 
-        <!-- CLO Alignment Showcase -->
-        <div class="reveal">
+        <!-- Course Learning Outcomes (CLO1 - CLO3) -->
+        <div class="mb-14 reveal">
           <div class="mb-6">
-            <h3 class="text-2xl font-semibold tracking-tight">Course Learning Outcomes (CLO) Alignment</h3>
-            <p class="text-sm text-apple-muted dark:text-apple-darkMuted mt-1">How my portfolio evidence maps directly to the three SCST1133 learning outcomes.</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-1.5">Course Learning Outcomes</p>
+            <h3 class="text-2xl font-semibold tracking-tight">Alignment with SCST1133 CLOs</h3>
           </div>
-
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <!-- CLO1 -->
-            <div class="apple-card bg-white dark:bg-apple-darkCard p-7 flex flex-col justify-between">
-              <div>
-                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-apple-blue mb-4">CLO1 · EXPLAIN</span>
-                <p class="text-sm leading-relaxed text-apple-text dark:text-apple-darkText font-medium">
-                  Explain basic IT concepts and their role in data-driven systems using systems thinking.
-                </p>
-              </div>
-              <p class="text-xs text-apple-muted dark:text-apple-darkMuted mt-5 pt-4 border-t border-black/5 dark:border-white/10">
-                Evidenced in: Industry Talk, Industry Visit, Presentations
+            <div class="apple-card bg-white dark:bg-apple-darkCard p-6">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-apple-blue mb-4">CLO1 · EXPLAIN</span>
+              <p class="text-sm leading-relaxed text-apple-muted dark:text-apple-darkMuted">
+                Explain basic information technology concepts and their role in data-driven systems using systems thinking.
               </p>
             </div>
-
             <!-- CLO2 -->
-            <div class="apple-card bg-white dark:bg-apple-darkCard p-7 flex flex-col justify-between">
-              <div>
-                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-4">CLO2 · CONSTRUCT</span>
-                <p class="text-sm leading-relaxed text-apple-text dark:text-apple-darkText font-medium">
-                  Construct a basic data engineering lifecycle using appropriate technologies, practices, and industry standards.
-                </p>
-              </div>
-              <p class="text-xs text-apple-muted dark:text-apple-darkMuted mt-5 pt-4 border-t border-black/5 dark:border-white/10">
-                Evidenced in: Lifecycle Video, Data Acquisition Work, Industry Visit
+            <div class="apple-card bg-white dark:bg-apple-darkCard p-6">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-4">CLO2 · CONSTRUCT</span>
+              <p class="text-sm leading-relaxed text-apple-muted dark:text-apple-darkMuted">
+                Construct a basic data engineering lifecycle using appropriate technologies, practices, and industry standards.
               </p>
             </div>
-
             <!-- CLO3 -->
-            <div class="apple-card bg-white dark:bg-apple-darkCard p-7 flex flex-col justify-between">
-              <div>
-                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400 mb-4">CLO3 · DEVELOP</span>
-                <p class="text-sm leading-relaxed text-apple-text dark:text-apple-darkText font-medium">
-                  Develop a prototype that addresses the data engineering ecosystem and lifecycle while demonstrating ethical principles and professional responsibility.
-                </p>
-              </div>
-              <p class="text-xs text-apple-muted dark:text-apple-darkMuted mt-5 pt-4 border-t border-black/5 dark:border-white/10">
-                Evidenced in: Design Thinking &amp; Figma Project, Presentations
+            <div class="apple-card bg-white dark:bg-apple-darkCard p-6">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400 mb-4">CLO3 · DEVELOP</span>
+              <p class="text-sm leading-relaxed text-apple-muted dark:text-apple-darkMuted">
+                Develop a prototype that addresses the data engineering ecosystem and lifecycle while demonstrating ethical principles and professional responsibility.
               </p>
             </div>
           </div>
         </div>
+
+        <!-- =================================================================
+             COLLAPSIBLE WEEKLY ACTIVITY LOGS (Apple Settings Accordion Style)
+             CUSTOMIZE: Edit or duplicate <details class="log-item"> blocks
+             ================================================================= -->
+        <details id="activityLogsAccordion" class="apple-card bg-white dark:bg-apple-darkCard overflow-hidden reveal">
+          <!-- Main Accordion Trigger -->
+          <summary
+            id="activityLogsToggle"
+            class="w-full p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left cursor-pointer select-none hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
+          >
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-apple-blue/10 text-apple-blue flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-0.5">Learning Journal</p>
+                <h3 class="text-xl font-semibold tracking-tight">Activity Logs</h3>
+                <p class="text-sm text-apple-muted dark:text-apple-darkMuted mt-0.5">
+                  Chronological record of lectures, assignments, discussions, and milestones throughout SCST1133.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
+              <span id="activityLogsPill" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-apple-surface dark:bg-white/10 text-apple-muted dark:text-apple-darkMuted">
+                6 Entries · Expand to View
+              </span>
+              <span class="w-9 h-9 rounded-full bg-apple-surface dark:bg-white/10 flex items-center justify-center text-apple-text dark:text-white">
+                <svg id="activityLogsChevron" class="chevron-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </span>
+            </div>
+          </summary>
+
+          <!-- Collapsible Content Body -->
+          <div id="activityLogsContent" class="px-6 sm:px-7 pb-7 pt-2 border-t border-black/5 dark:border-white/10">
+            <!-- Toolbar -->
+            <div class="flex items-center justify-between gap-4 py-3 mb-2">
+              <p class="text-xs text-apple-muted dark:text-apple-darkMuted">
+                Select any entry below to view detailed notes.
+              </p>
+              <button
+                id="toggleAllLogsBtn"
+                type="button"
+                class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-apple-blue hover:bg-apple-blue/10 transition-colors shrink-0"
+              >
+                Expand All
+              </button>
+            </div>
+
+            <!-- Nested Log Items -->
+            <div id="activityLogsList" class="space-y-3">
+                  <!-- CUSTOMIZE: Academic Activities -->
+                  <details class="log-item rounded-2xl bg-apple-surface dark:bg-black/30 border border-black/5 dark:border-white/5 overflow-hidden">
+                    <summary class="px-5 py-4 flex items-center justify-between gap-4 cursor-pointer select-none hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-500/10 text-apple-blue">Academic Activities</span>
+                        <span class="text-sm font-semibold">General Academic Activities</span>
+                      </div>
+                      <svg class="log-chevron chevron-icon w-4 h-4 text-apple-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                      </svg>
+                    </summary>
+                    <div class="px-5 pb-4 pt-1 text-sm text-apple-muted dark:text-apple-darkMuted space-y-2 border-t border-black/5 dark:border-white/5">
+                      <p><strong class="text-apple-text dark:text-white">22 November 2026:</strong> Studied for upcoming quiz.</p>
+                      <p><strong class="text-apple-text dark:text-white">24 November 2026:</strong> Attended Industries Talk - ORTECH by Muhammad Haziq at DK7, N24 and took notes.</p>
+                      <p><strong class="text-apple-text dark:text-white">30 November 2026:</strong> Created a GitHub log to track academic activities and assignments throughout the semester.</p>
+                      <p><strong class="text-apple-text dark:text-white">8 December 2026:</strong> Attended class at BK3, N28 and presented about Data Security Engineering.</p>
+                      <p><strong class="text-apple-text dark:text-white">11 December 2026:</strong> Learnt the basics of Python programming.</p>
+                      <p><strong class="text-apple-text dark:text-white">12 December 2026:</strong> Created this GitHub page to document academic achievements and reflections.</p>
+                    </div>
+                  </details>
+
+                  <!-- CUSTOMIZE: Assignment 1 -->
+                  <details class="log-item rounded-2xl bg-apple-surface dark:bg-black/30 border border-black/5 dark:border-white/5 overflow-hidden">
+                    <summary class="px-5 py-4 flex items-center justify-between gap-4 cursor-pointer select-none hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">Assignment 1</span>
+                        <span class="text-sm font-semibold">Academic Writing On Industries Talk: Creative Thinking</span>
+                      </div>
+                      <svg class="log-chevron chevron-icon w-4 h-4 text-apple-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                      </svg>
+                    </summary>
+                    <div class="px-5 pb-4 pt-1 text-sm text-apple-muted dark:text-apple-darkMuted space-y-2 border-t border-black/5 dark:border-white/5">
+                      <p><strong class="text-apple-text dark:text-white">3 November 2026:</strong> Attended Industries Talk by Dr. Zahari Othman at BK1, N28 and took notes.</p>
+                      <p><strong class="text-apple-text dark:text-white">4 November 2026:</strong> Reviewed the assignment guidelines and discussed the tasks with group members.</p>
+                      <p><strong class="text-apple-text dark:text-white">4 November 2026:</strong> Prepared and published a LinkedIn post to reflect on the key insights gained from this talk.</p>
+                      <p><strong class="text-apple-text dark:text-white">15 November 2026:</strong> Researched Creative Thinking and Critical Thinking with Google Scholar.</p>
+                      <p><strong class="text-apple-text dark:text-white">16 November 2026:</strong> Prepared the initial written content using Google Docs.</p>
+                      <p><strong class="text-apple-text dark:text-white">16 November 2026:</strong> Developed the main points and arranged the information into a structured format.</p>
+                      <p><strong class="text-apple-text dark:text-white">17 November 2026:</strong> Adjusted headings, paragraphs and overall document layout using Google Docs.</p>
+                      <p><strong class="text-apple-text dark:text-white">18 November 2026:</strong> Checked the final assignment for grammatical errors, formatting issues and completeness.</p>
+                      <p><strong class="text-apple-text dark:text-white">19 November 2026:</strong> Submitted the completed assignment in PDF format through the E-learning platform.</p>
+                    </div>
+                  </details>
+
+                  <!-- CUSTOMIZE: Assignment 2 -->
+                  <details class="log-item rounded-2xl bg-apple-surface dark:bg-black/30 border border-black/5 dark:border-white/5 overflow-hidden">
+                    <summary class="px-5 py-4 flex items-center justify-between gap-4 cursor-pointer select-none hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Assignment 2</span>
+                        <span class="text-sm font-semibold">Uber &amp; KKM COVID-19 Open Data</span>
+                      </div>
+                      <svg class="log-chevron chevron-icon w-4 h-4 text-apple-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                      </svg>
+                    </summary>
+                    <div class="px-5 pb-4 pt-1 text-sm text-apple-muted dark:text-apple-darkMuted space-y-2 border-t border-black/5 dark:border-white/5">
+                      <p><strong class="text-apple-text dark:text-white">16 November 2026:</strong> Discussed the assignment requirements and divided task with group members equally.</p>
+                      <p><strong class="text-apple-text dark:text-white">16 November 2026:</strong> Researched the data engineering lifecycle from slides given by the lecturer.</p>
+                      <p><strong class="text-apple-text dark:text-white">16 November 2026:</strong> Prepared the initial written content using Google Docs.</p>
+                      <p><strong class="text-apple-text dark:text-white">16 November 2026:</strong> Developed the main points and arranged the information into a structured format.</p>
+                      <p><strong class="text-apple-text dark:text-white">16 November 2026:</strong> Adjusted headings, paragraphs and overall document layout using Google Docs.</p>
+                      <p><strong class="text-apple-text dark:text-white">16 November 2026:</strong> Checked the final assignment for grammatical errors, formatting issues and completeness.</p>
+                      <p><strong class="text-apple-text dark:text-white">16 November 2026:</strong> Submitted the completed assignment in PDF format through the E-learning platform.</p>
+                    </div>
+                  </details>
+
+                  <!-- CUSTOMIZE: Assignment 3 -->
+                  <details class="log-item rounded-2xl bg-apple-surface dark:bg-black/30 border border-black/5 dark:border-white/5 overflow-hidden">
+                    <summary class="px-5 py-4 flex items-center justify-between gap-4 cursor-pointer select-none hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400">Assignment 3</span>
+                        <span class="text-sm font-semibold">Group Presentation: Google Flu Trends</span>
+                      </div>
+                      <svg class="log-chevron chevron-icon w-4 h-4 text-apple-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                      </svg>
+                    </summary>
+                    <div class="px-5 pb-4 pt-1 text-sm text-apple-muted dark:text-apple-darkMuted space-y-2 border-t border-black/5 dark:border-white/5">
+                      <p><strong class="text-apple-text dark:text-white">10 November 2026:</strong> Read through the topic, Google Flu Trends to understand the task and requirements.</p>
+                      <p><strong class="text-apple-text dark:text-white">11 November 2026:</strong> Discussed the assignment requirements and divided task with group members equally.</p>
+                      <p><strong class="text-apple-text dark:text-white">15 November 2026:</strong> Started preparing the presentation slides based on the assigned sections.</p>
+                      <p><strong class="text-apple-text dark:text-white">17 November 2026:</strong> Completed the presentation slides and organised the content for the group presentation.</p>
+                      <p><strong class="text-apple-text dark:text-white">23 November 2026:</strong> Delivered the group presentation on Google Flu Trends.</p>
+                    </div>
+                  </details>
+
+                  <!-- CUSTOMIZE: Assignment 4 -->
+                  <details class="log-item rounded-2xl bg-apple-surface dark:bg-black/30 border border-black/5 dark:border-white/5 overflow-hidden">
+                    <summary class="px-5 py-4 flex items-center justify-between gap-4 cursor-pointer select-none hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400">Assignment 4</span>
+                        <span class="text-sm font-semibold">Group Video: Google Flu Trends (5 Lifecycle Stages &amp; 2 Undercurrents)</span>
+                      </div>
+                      <svg class="log-chevron chevron-icon w-4 h-4 text-apple-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                      </svg>
+                    </summary>
+                    <div class="px-5 pb-4 pt-1 text-sm text-apple-muted dark:text-apple-darkMuted space-y-2 border-t border-black/5 dark:border-white/5">
+                      <p><strong class="text-apple-text dark:text-white">17 November 2026:</strong> Received information about the group video assignment.</p>
+                      <p><strong class="text-apple-text dark:text-white">18 November 2026:</strong> Decided to make video based on Google Flu Trends.</p>
+                      <p><strong class="text-apple-text dark:text-white">20 November 2026:</strong> Read through the assignment instructions and reviewed the requirements for the video.</p>
+                      <p><strong class="text-apple-text dark:text-white">21 November 2026:</strong> Discussed the video requirements and divided the tasks among group members.</p>
+                      <p><strong class="text-apple-text dark:text-white">26 November 2026:</strong> Researched Google Flu Trends on Google Scholar.</p>
+                      <p><strong class="text-apple-text dark:text-white">28 November 2026:</strong> Recorded the assigned parts for the group video.</p>
+                      <p><strong class="text-apple-text dark:text-white">28 November 2026:</strong> Edited the video with subtitles and background music.</p>
+                      <p><strong class="text-apple-text dark:text-white">29 November 2026:</strong> Combined the recorded clips from group members and edited the video.</p>
+                      <p><strong class="text-apple-text dark:text-white">29 November 2026:</strong> Submitted the completed group video through the E-learning platform.</p>
+                    </div>
+                  </details>
+
+                  <!-- CUSTOMIZE: Assignment 5 -->
+                  <details class="log-item rounded-2xl bg-apple-surface dark:bg-black/30 border border-black/5 dark:border-white/5 overflow-hidden">
+                    <summary class="px-5 py-4 flex items-center justify-between gap-4 cursor-pointer select-none hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400">Assignment 5</span>
+                        <span class="text-sm font-semibold">OR Tech-Industry Talk &amp; Academic Writing</span>
+                      </div>
+                      <svg class="log-chevron chevron-icon w-4 h-4 text-apple-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                      </svg>
+                    </summary>
+                    <div class="px-5 pb-4 pt-1 text-sm text-apple-muted dark:text-apple-darkMuted space-y-2 border-t border-black/5 dark:border-white/5">
+                      <p><strong class="text-apple-text dark:text-white">24 November 2026:</strong> Attended Industries Talk - ORTECH by Muhammad Haziq at DK7, N24 and took notes.</p>
+                      <p><strong class="text-apple-text dark:text-white">11 December 2026:</strong> Read through the topic to understand the task and requirements.</p>
+                      <p><strong class="text-apple-text dark:text-white">11 December 2026:</strong> Discussed about tasks required and divided tasks among group members.</p>
+                      <p><strong class="text-apple-text dark:text-white">12 December 2026:</strong> Created a Google Docs and drafted the layout.</p>
+                    </div>
+                  </details>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
     <!-- =====================================================================
          SECTION C — SELECTED WORK & EVIDENCE (#work)
          ===================================================================== -->
-    <section id="work" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <section id="work" class="py-20 sm:py-28 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
         <div class="max-w-2xl">
           <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-2">Section C · Selected Work &amp; Evidence</p>
-          <h2 class="section-title text-3xl sm:text-5xl font-semibold mb-3">Curated artifacts.</h2>
-          <p class="text-base text-apple-muted dark:text-apple-darkMuted">
-            Filter by category and click any card to inspect full evidence, links, and structured reflections.
+          <h2 class="section-title text-3xl sm:text-5xl font-semibold mb-3">Course artifacts in focus.</h2>
+          <p class="text-base sm:text-lg text-apple-muted dark:text-apple-darkMuted leading-relaxed">
+            Substantial deliverables from SCST1133 activities and assessments. Filter by category or select any card to inspect evidence and reflections.
           </p>
-        </div>
-
-        <!-- Category Filter Pills -->
-        <div id="filterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Filter artifacts by category">
-          <button data-filter="all" class="filter-pill active px-4 py-2 rounded-full text-xs font-medium bg-apple-text text-white dark:bg-white dark:text-black transition-all shrink-0">All</button>
-          <button data-filter="design-thinking" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-apple-surface dark:bg-apple-darkSurface text-apple-muted dark:text-apple-darkMuted hover:text-apple-text dark:hover:text-white transition-all shrink-0">Design Thinking</button>
-          <button data-filter="industry" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-apple-surface dark:bg-apple-darkSurface text-apple-muted dark:text-apple-darkMuted hover:text-apple-text dark:hover:text-white transition-all shrink-0">Industry</button>
-          <button data-filter="lifecycle" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-apple-surface dark:bg-apple-darkSurface text-apple-muted dark:text-apple-darkMuted hover:text-apple-text dark:hover:text-white transition-all shrink-0">Lifecycle</button>
-          <button data-filter="data-acquisition" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-apple-surface dark:bg-apple-darkSurface text-apple-muted dark:text-apple-darkMuted hover:text-apple-text dark:hover:text-white transition-all shrink-0">Data Acquisition</button>
-          <button data-filter="other" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-apple-surface dark:bg-apple-darkSurface text-apple-muted dark:text-apple-darkMuted hover:text-apple-text dark:hover:text-white transition-all shrink-0">Other</button>
         </div>
       </div>
 
-      <!-- 6 Artifact Cards Grid (Rendered dynamically from structured data below for clean modal sync) -->
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-10 reveal" role="tablist" aria-label="Filter artifacts by category">
+        <button type="button" data-filter="all" class="filter-pill active px-4 py-2 rounded-full text-xs font-medium bg-apple-text text-white dark:bg-white dark:text-black transition-all shrink-0">
+          All Work
+        </button>
+        <button type="button" data-filter="design-thinking" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-apple-surface dark:bg-apple-darkSurface text-apple-muted dark:text-apple-darkMuted hover:text-apple-text dark:hover:text-white transition-all shrink-0">
+          Design Thinking
+        </button>
+        <button type="button" data-filter="industry" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-apple-surface dark:bg-apple-darkSurface text-apple-muted dark:text-apple-darkMuted hover:text-apple-text dark:hover:text-white transition-all shrink-0">
+          Industry
+        </button>
+        <button type="button" data-filter="lifecycle" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-apple-surface dark:bg-apple-darkSurface text-apple-muted dark:text-apple-darkMuted hover:text-apple-text dark:hover:text-white transition-all shrink-0">
+          Lifecycle
+        </button>
+        <button type="button" data-filter="data-acquisition" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-apple-surface dark:bg-apple-darkSurface text-apple-muted dark:text-apple-darkMuted hover:text-apple-text dark:hover:text-white transition-all shrink-0">
+          Data Acquisition
+        </button>
+        <button type="button" data-filter="other" class="filter-pill px-4 py-2 rounded-full text-xs font-medium bg-apple-surface dark:bg-apple-darkSurface text-apple-muted dark:text-apple-darkMuted hover:text-apple-text dark:hover:text-white transition-all shrink-0">
+          Other
+        </button>
+      </div>
+
+      <!-- Dynamic Artifact Grid (populated by renderArtifacts) -->
       <div id="artifactGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-        <!-- Populated by JavaScript -->
+        <!-- Populated dynamically via JavaScript -->
       </div>
     </section>
 
@@ -537,20 +766,20 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10 reveal">
           <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-2">Section D · Reflection on Artifacts</p>
-          <h2 class="section-title text-3xl sm:text-5xl font-semibold mb-3">Thinking critically about every milestone.</h2>
-          <p class="text-base text-apple-muted dark:text-apple-darkMuted">
-            Select an artifact below to read its 5-part reflection covering contribution, learning, challenges, CLO evidence, and next improvements.
+          <h2 class="section-title text-3xl sm:text-5xl font-semibold mb-3">Thinking beyond the deliverable.</h2>
+          <p class="text-base sm:text-lg text-apple-muted dark:text-apple-darkMuted leading-relaxed">
+            Critical analysis of each major artifact—examining contribution, concepts applied, challenges faced, CLO evidence, and future improvements.
           </p>
         </div>
 
-        <!-- Reflection Selector Tabs -->
-        <div id="reflectionTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6 reveal" role="tablist" aria-label="Select artifact reflection">
-          <!-- Populated by JavaScript -->
+        <!-- Artifact Selector Tabs (populated by renderReflectionTabs) -->
+        <div id="reflectionTabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-6 reveal" role="tablist" aria-label="Select artifact reflection">
+          <!-- Populated dynamically via JavaScript -->
         </div>
 
-        <!-- Active Reflection Panel -->
-        <div id="reflectionPanel" class="apple-card bg-white dark:bg-apple-darkCard p-6 sm:p-10 reveal">
-          <!-- Populated by JavaScript -->
+        <!-- Active Reflection Card (populated by selectReflection) -->
+        <div id="reflectionPanel" class="apple-card bg-white dark:bg-apple-darkCard p-6 sm:p-8 reveal">
+          <!-- Populated dynamically via JavaScript -->
         </div>
       </div>
     </section>
@@ -558,46 +787,52 @@
     <!-- =====================================================================
          SECTION E — COURSE LEARNING SUMMARY (#summary)
          ===================================================================== -->
-    <section id="summary" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
-        <!-- Left Sticky Editorial Column -->
-        <div class="lg:col-span-5 lg:sticky lg:top-24">
-          <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-2">Section E · Course Learning Summary</p>
-          <h2 class="section-title text-3xl sm:text-5xl font-semibold mb-5">From isolated tools to an end-to-end mindset.</h2>
-          <p class="text-base leading-relaxed text-apple-muted dark:text-apple-darkMuted">
-            A synthesis of how SCST1133 reshaped my perspective on data engineering, professional ethics, and my roadmap for upcoming semesters at UTM.
+    <section id="summary" class="py-20 sm:py-28 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12 reveal">
+        <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-2">Section E · Course Learning Summary</p>
+        <h2 class="section-title text-3xl sm:text-5xl font-semibold mb-3">How SCST1133 reshaped my perspective.</h2>
+        <p class="text-base sm:text-lg text-apple-muted dark:text-apple-darkMuted leading-relaxed">
+          A synthesis of the technical capabilities, systems mindset, and professional direction I developed throughout the semester.
+        </p>
+      </div>
+
+      <!-- Bento Grid Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 reveal">
+        <!-- Knowledge & Skills Gained (6 cols) -->
+        <div class="md:col-span-6 apple-card bg-apple-surface dark:bg-apple-darkCard p-7">
+          <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-2">Knowledge &amp; Skills Gained</p>
+          <h3 class="text-xl font-semibold mb-3">From isolated tools to cohesive systems</h3>
+          <!-- CUSTOMIZE: Replace with your own synthesis -->
+          <p class="text-sm leading-relaxed text-apple-muted dark:text-apple-darkMuted">
+            [Sample / Replace with your own summary] Throughout SCST1133, I built practical fluency in data acquisition with Python, collaborative prototyping in Figma, version control with GitHub Pages, and structured lifecycle thinking. More importantly, I learned to evaluate tools based on reliability, maintainability, and ethical impact.
           </p>
         </div>
 
-        <!-- Right Editorial Cards -->
-        <div class="lg:col-span-7 space-y-5">
-          <!-- Key Knowledge & Skills Gained -->
-          <div class="apple-card bg-apple-surface dark:bg-apple-darkCard p-7 sm:p-8">
-            <h3 class="text-lg font-semibold mb-3">1. Key Knowledge &amp; Skills Gained</h3>
-            <!-- CUSTOMIZE: Replace with your personal summary -->
-            <p class="text-sm sm:text-base leading-relaxed text-apple-muted dark:text-apple-darkMuted">
-              [Sample / Replace with your own summary] Throughout SCST1133, I developed a clear mental model of the data engineering lifecycle—from data generation and acquisition to storage, transformation, and serving. Hands-on tasks strengthened my practical skills in Python data collection, Figma prototyping, GitHub documentation, and structured technical communication.
+        <!-- Shift in Understanding (6 cols) -->
+        <div class="md:col-span-6 apple-card bg-apple-surface dark:bg-apple-darkCard p-7">
+          <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-2">Shift in Understanding</p>
+          <h3 class="text-xl font-semibold mb-3">Data engineering is human-centered</h3>
+          <!-- CUSTOMIZE: Replace with your own shift in understanding -->
+          <p class="text-sm leading-relaxed text-apple-muted dark:text-apple-darkMuted">
+            [Sample / Replace with your own summary] Before this course, I viewed data engineering purely as writing scripts and moving tables. Engaging with industry speakers, real-world ecosystems, and governance frameworks showed me that great data engineers design trustworthy pipelines that empower people while safeguarding privacy.
+          </p>
+        </div>
+
+        <!-- Areas for Future Growth (12 cols) -->
+        <div class="md:col-span-12 apple-card bg-apple-surface dark:bg-apple-darkCard p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-apple-blue mb-2">Next Steps &amp; Future Development</p>
+            <h3 class="text-xl font-semibold mb-2">Where I want to grow next</h3>
+            <!-- CUSTOMIZE: Replace with your personal learning roadmap -->
+            <p class="text-sm leading-relaxed text-apple-muted dark:text-apple-darkMuted">
+              [Sample / Replace with your own goals] Moving into upcoming semesters, I plan to deepen my skills in SQL data modeling, automated ETL orchestration, cloud data warehouses, and data quality testing frameworks—building end-to-end projects that put responsible engineering into practice.
             </p>
           </div>
-
-          <!-- Shift in Understanding -->
-          <div class="apple-card bg-apple-surface dark:bg-apple-darkCard p-7 sm:p-8">
-            <h3 class="text-lg font-semibold mb-3">2. How SCST1133 Changed My Understanding</h3>
-            <!-- CUSTOMIZE: Replace with your personal summary -->
-            <p class="text-sm sm:text-base leading-relaxed text-apple-muted dark:text-apple-darkMuted">
-              [Sample / Replace with your own summary] Before this course, I viewed data engineering mainly as writing SQL queries or managing databases. Through industry talks, visits, and design thinking, I now see it as a human-centered discipline where systems thinking, data quality, privacy, and cross-functional collaboration matter just as much as code.
-            </p>
-          </div>
-
-          <!-- Future Learning Goals -->
-          <div class="apple-card bg-apple-surface dark:bg-apple-darkCard p-7 sm:p-8">
-            <h3 class="text-lg font-semibold mb-3">3. Future Learning Goals</h3>
-            <!-- CUSTOMIZE: Replace with your personal goals -->
-            <ul class="text-sm sm:text-base leading-relaxed text-apple-muted dark:text-apple-darkMuted space-y-2">
-              <li>• Build automated ETL/ELT pipelines using modern orchestration tools (e.g., Apache Airflow or dbt).</li>
-              <li>• Deepen cloud data warehouse proficiency and learn containerization with Docker.</li>
-              <li>• Continue applying ethical data governance and privacy-by-design principles in future UTM projects.</li>
-            </ul>
+          <div class="flex flex-wrap gap-2 shrink-0 md:max-w-xs">
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">Cloud Data Warehouses</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">SQL Modeling</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">ETL Orchestration</span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/10 border border-black/5 dark:border-white/10">Data Governance</span>
           </div>
         </div>
       </div>
@@ -683,7 +918,7 @@
   <footer class="bg-apple-bg dark:bg-apple-darkBg border-t border-black/5 dark:border-white/10 py-10 px-4 sm:px-6 lg:px-8">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-apple-muted dark:text-apple-darkMuted">
       <div class="text-center sm:text-left">
-        <p class="font-medium text-apple-text dark:text-white">&copy; 2026 [Your Name]. All rights reserved.</p>
+        <p class="font-medium text-apple-text dark:text-white">&copy; 2026 NG XIN JIE. All rights reserved.</p>
         <p class="mt-1">SCST1133 Data Engineering Ecosystem · Faculty of Computing, Universiti Teknologi Malaysia</p>
       </div>
       <a href="#profile" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-apple-surface dark:bg-apple-darkSurface hover:bg-black/5 dark:hover:bg-white/10 text-apple-text dark:text-white font-medium transition-colors">
@@ -891,6 +1126,7 @@
     const artifactGrid = document.getElementById('artifactGrid');
 
     function renderArtifacts(filter = 'all') {
+      if (!artifactGrid) return;
       const filtered = filter === 'all'
         ? ARTIFACTS
         : ARTIFACTS.filter(item => item.category === filter);
@@ -1014,6 +1250,7 @@
     const reflectionPanel = document.getElementById('reflectionPanel');
 
     function renderReflectionTabs(activeId) {
+      if (!reflectionTabs) return;
       reflectionTabs.innerHTML = ARTIFACTS.map(item => {
         const isActive = item.id === activeId;
         return `
@@ -1033,6 +1270,7 @@
     }
 
     function selectReflection(id) {
+      if (!reflectionPanel) return;
       const item = ARTIFACTS.find(a => a.id === id) || ARTIFACTS[0];
       renderReflectionTabs(item.id);
 
@@ -1084,14 +1322,54 @@
     }
 
     // Light-first default unless user previously selected dark
-    const savedTheme = localStorage.getItem('scst1133-theme') || 'light';
+    let savedTheme = 'light';
+    try {
+      savedTheme = localStorage.getItem('scst1133-theme') || 'light';
+    } catch (e) {
+      savedTheme = 'light';
+    }
     applyTheme(savedTheme);
 
-    themeToggle.addEventListener('click', () => {
-      const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
-      localStorage.setItem('scst1133-theme', nextTheme);
-      applyTheme(nextTheme);
-    });
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+        try {
+          localStorage.setItem('scst1133-theme', nextTheme);
+        } catch (e) {
+          // Ignore storage errors in restricted preview sandboxes
+        }
+        applyTheme(nextTheme);
+      });
+    }
+
+    // =====================================================================
+    // COLLAPSIBLE WEEKLY ACTIVITY LOGS (PART B)
+    // =====================================================================
+    const activityLogsAccordion = document.getElementById('activityLogsAccordion');
+    const activityLogsPill = document.getElementById('activityLogsPill');
+    const toggleAllLogsBtn = document.getElementById('toggleAllLogsBtn');
+    const logItems = document.querySelectorAll('#activityLogsList details.log-item');
+
+    if (activityLogsAccordion && activityLogsPill) {
+      const totalLogs = logItems.length;
+      const updateLogsPill = () => {
+        activityLogsPill.textContent = activityLogsAccordion.open
+          ? `${totalLogs} Entries · Collapse`
+          : `${totalLogs} Entries · Expand to View`;
+      };
+      updateLogsPill();
+      activityLogsAccordion.addEventListener('toggle', updateLogsPill);
+    }
+
+    if (toggleAllLogsBtn && logItems.length > 0) {
+      toggleAllLogsBtn.addEventListener('click', () => {
+        const allOpen = Array.from(logItems).every(item => item.open);
+        logItems.forEach(item => {
+          item.open = !allOpen;
+        });
+        toggleAllLogsBtn.textContent = allOpen ? 'Expand All' : 'Collapse All';
+      });
+    }
 
     // =====================================================================
     // MOBILE MENU TOGGLE
@@ -1099,50 +1377,64 @@
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
 
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    // =====================================================================
-    // INTERSECTION OBSERVER: SCROLL REVEAL & ACTIVE NAV HIGHLIGHT
-    // =====================================================================
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
       });
-    }, { threshold: 0.1 });
 
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
 
-    // Active section highlighting in sticky navbar
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
+    // =====================================================================
+    // SCROLL REVEAL & ACTIVE NAVIGATION HIGHLIGHTING
+    // =====================================================================
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
 
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
+      revealElements.forEach(el => revealObserver.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('header nav .nav-link');
+
+    function updateActiveNav() {
+      const scrollPos = window.scrollY + 120;
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        const id = section.getAttribute('id');
+        if (scrollPos >= top && scrollPos < top + height) {
           navLinks.forEach(link => {
             link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
           });
         }
       });
-    }, { rootMargin: '-40% 0px -55% 0px' });
+    }
 
-    sections.forEach(sec => sectionObserver.observe(sec));
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
 
     // =====================================================================
-    // INITIALIZE PAGE CONTENT
+    // INITIALIZE DYNAMIC CONTENT
     // =====================================================================
     renderArtifacts('all');
-    selectReflection(ARTIFACTS[0].id);
+    if (ARTIFACTS.length > 0) {
+      selectReflection(ARTIFACTS[0].id);
+    }
   </script>
 </body>
 </html>
